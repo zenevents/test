@@ -69,4 +69,5 @@ boîtes à commander = arrondi au-dessus((cp/jour × jours − (cp restants + bo
 
 Recettes de Debi avec quantités ajustables au nombre de pièces (liste `RECIPES` dans le `<script>`).
 Non liée depuis le site et `noindex` (mais lisible sur GitHub : le dépôt est public).
-Malakoff : recette de base 40 pièces de 5 cm de diamètre pour 1 kg de gruyère (confirmé par Debi ; vin blanc, noix de muscade).
+Malakoff : 45 g de préparation par pièce de 5 cm de diamètre (confirmé par Debi) ; proportions = sa note pour 1 kg de gruyère
+(vin blanc, noix de muscade). Pour N pièces : N × 45 g de préparation répartis selon ces proportions ; 40 pièces par défaut.

@@ -26,6 +26,7 @@
     table.ing { width: 100%; border-collapse: collapse; font-size: 1.05rem; }
     table.ing td { padding: 11px 6px; border-bottom: 1px solid var(--line); }
     table.ing td.g { text-align: right; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    table.ing tr.total td { border-bottom: 0; border-top: 2px solid var(--ink); font-weight: 700; color: var(--green-dark); }
     table.ing td .note { display: block; font-size: .85rem; color: var(--muted); font-weight: 400; }
     .reset { margin-left: auto; background: none; border: 0; color: var(--green-dark); text-decoration: underline; cursor: pointer; font: inherit; font-size: .9rem; }
     @media print { header.top, .qty button, .reset { display: none; } .recipe { border: 0; padding: 0; } }
@@ -55,7 +56,9 @@
   </section>
 
   <script>
-    // Chaque recette : nom, nombre de pièces de la recette de base, et ingrédients pour ce nombre.
+    // Chaque recette : nom, poids de préparation par pièce (piece, en g), nombre de pièces proposé
+    // par défaut (base) et ingrédients. Les quantités des ingrédients ne servent qu'à fixer les proportions :
+    // pour N pièces, la page prévoit N × piece grammes de préparation, répartis dans ces proportions.
     // Pour ajouter une recette, copier un bloc et changer les valeurs.
     var RECIPES = [
       {
@@ -63,7 +66,9 @@
         name: "Malakoff",
         unit: "Malakoff",
         size: "5 cm de diamètre",
+        piece: 45,
         base: 40,
+        // Proportions : la note de Debi pour 1 kg de gruyère.
         ingredients: [
           { name: "Gruyère", g: 1000 },
           { name: "Vin blanc", g: 120 },
@@ -97,7 +102,7 @@
       card.className = "recipe";
       card.innerHTML =
         "<h2>" + r.name + "</h2>" +
-        '<p class="base">Recette de base : ' + r.base + " " + r.unit + " de " + r.size + ".</p>" +
+        '<p class="base">' + r.piece + " g de préparation par " + r.unit + " de " + r.size + ".</p>" +
         '<div class="qty"><label for="n-' + r.id + '">Nombre de ' + r.unit + "</label>" +
         '<span class="stepper"><button type="button" data-d="-1" aria-label="Moins">−</button>' +
         '<input id="n-' + r.id + '" type="number" inputmode="numeric" min="1" step="1">' +
@@ -108,14 +113,15 @@
 
       var input = card.querySelector("input"), tbody = card.querySelector("tbody"), hint = card.querySelector(".hint");
       function render() {
-        var n = Math.max(1, parseInt(input.value, 10) || 1), k = n / r.base;
+        var total = r.ingredients.reduce(function (t, i) { return t + i.g; }, 0);
+        var n = Math.max(1, parseInt(input.value, 10) || 1), k = n * r.piece / total;
         var cheese = r.ingredients[0];
-        hint.textContent = "soit " + fmt(cheese.g / r.base) + " de " + cheese.name.toLowerCase() + " par pièce";
+        hint.textContent = "soit " + fmt(cheese.g * r.piece / total) + " de " + cheese.name.toLowerCase() + " par pièce";
         tbody.innerHTML = r.ingredients.map(function (i) {
           var g = i.g * k, extra = "";
           if (i.egg) { var e = g / EGG_G; extra = '<span class="note">≈ ' + (e < 1 ? "1" : String(Math.round(e * 2) / 2).replace(".", ",")) + " œuf" + (e >= 1.5 ? "s" : "") + " moyen" + (e >= 1.5 ? "s" : "") + "</span>"; }
           return "<tr><td>" + i.name + extra + '</td><td class="g">' + fmt(g) + "</td></tr>";
-        }).join("");
+        }).join("") + '<tr class="total"><td>Total de la préparation</td><td class="g">' + fmt(n * r.piece) + "</td></tr>";
         store(r.id, n);
       }
       input.value = load(r.id, r.base);
