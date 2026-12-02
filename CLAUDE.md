@@ -69,4 +69,4 @@ boîtes à commander = arrondi au-dessus((cp/jour × jours − (cp restants + bo
 
 Recettes de Debi avec quantités ajustables au nombre de pièces (liste `RECIPES` dans le `<script>`).
 Non liée depuis le site et `noindex` (mais lisible sur GitHub : le dépôt est public).
-Malakoff : recette de base 40 pièces de 5 cm de rayon, 1 kg de gruyère (colonne « Pour 1 kg » de la note de Debi).
+Malakoff : recette de base 40 pièces de 5 cm de diamètre pour 1 kg de gruyère (confirmé par Debi ; vin blanc, noix de muscade).
