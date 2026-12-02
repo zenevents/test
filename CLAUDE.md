@@ -64,3 +64,9 @@ pas de menu, pas de lien depuis le site, `noindex`. Elle ne doit JAMAIS contenir
 Formule : cp restants = arrondi((poids pot ouvert − 1,50 g de sachet de gel − poids pot vide sans sachet) / poids d'1 cp), min 0
 (chaque pot contient toujours un sachet de 1,50 g, confirmé par Debi) ; pot ouvert non saisi = 0 cp ;
 boîtes à commander = arrondi au-dessus((cp/jour × jours − (cp restants + boîtes neuves × cp/boîte)) / cp/boîte), min 0.
+
+## Page `recettes/`
+
+Recettes de Debi avec quantités ajustables au nombre de pièces (liste `RECIPES` dans le `<script>`).
+Non liée depuis le site et `noindex` (mais lisible sur GitHub : le dépôt est public).
+Malakoff : recette de base 40 pièces de 5 cm de rayon, 1 kg de gruyère (colonne « Pour 1 kg » de la note de Debi).

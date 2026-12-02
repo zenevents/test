@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Page de travail de Debi : aucun lien depuis le site, pas d'indexation. -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Recettes | Debi's Kitchen</title>
+  <link rel="icon" href="../images/debi-skitchen-logo-noir.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .recipe { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 28px 26px; max-width: 720px; }
+    .recipe h2 { font-size: clamp(1.6rem, 4vw, 2.1rem); font-weight: 800; margin-bottom: 4px; }
+    .recipe .base { color: var(--muted); margin-bottom: 22px; }
+    .qty { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; background: var(--green-soft); border-radius: 14px; padding: 14px 16px; margin-bottom: 22px; }
+    .qty label { font-weight: 600; color: var(--green-dark); }
+    .stepper { display: inline-flex; align-items: center; border: 2px solid var(--green); border-radius: 999px; background: #fff; overflow: hidden; }
+    .stepper button { border: 0; background: none; width: 44px; height: 44px; font-size: 1.4rem; color: var(--green-dark); cursor: pointer; }
+    .stepper button:hover { background: var(--green-soft); }
+    .stepper input { width: 70px; border: 0; text-align: center; font: inherit; font-size: 1.25rem; font-weight: 700; color: var(--ink); background: none; }
+    .stepper input:focus { outline: none; }
+    .qty .hint { color: var(--muted); font-size: .9rem; }
+    table.ing { width: 100%; border-collapse: collapse; font-size: 1.05rem; }
+    table.ing td { padding: 11px 6px; border-bottom: 1px solid var(--line); }
+    table.ing td.g { text-align: right; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    table.ing td .note { display: block; font-size: .85rem; color: var(--muted); font-weight: 400; }
+    .reset { margin-left: auto; background: none; border: 0; color: var(--green-dark); text-decoration: underline; cursor: pointer; font: inherit; font-size: .9rem; }
+    @media print { header.top, .qty button, .reset { display: none; } .recipe { border: 0; padding: 0; } }
+  </style>
+</head>
+<body>
+
+  <header class="top">
+    <div class="wrap">
+      <a href="../" class="brand">
+        <img src="../images/logo-rond.png" alt="" width="46" height="46" onerror="this.remove()">
+        <span>Debi's Kitchen</span>
+      </a>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="badge">Recettes</span>
+      <h1>Mes recettes</h1>
+      <p>Choisis le nombre de pièces : les quantités se recalculent toutes seules.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap" id="recipes"></div>
+  </section>
+
+  <script>
+    // Chaque recette : nom, nombre de pièces de la recette de base, et ingrédients pour ce nombre.
+    // Pour ajouter une recette, copier un bloc et changer les valeurs.
+    var RECIPES = [
+      {
+        id: "malakoff",
+        name: "Malakoff",
+        unit: "Malakoff",
+        size: "5 cm de rayon (10 cm de diamètre)",
+        base: 40,
+        ingredients: [
+          { name: "Gruyère", g: 1000 },
+          { name: "Vin blanc", g: 120 },
+          { name: "Œufs (sans coquille)", g: 219, egg: true },
+          { name: "Bicarbonate", g: 3 },
+          { name: "Farine", g: 240 },
+          { name: "Lait", g: 279 },
+          { name: "Ail", g: 21 },
+          { name: "Sel", g: 9 },
+          { name: "Poivre", g: 9 },
+          { name: "Noix de muscade", g: 6 }
+        ]
+      }
+    ];
+    var EGG_G = 55; // œuf moyen sans coquille
+
+    function fmt(g) {
+      // Petites quantités au dixième de gramme, les autres au gramme.
+      var v = g < 10 ? Math.round(g * 10) / 10 : Math.round(g);
+      return String(v).replace(".", ",") + " g";
+    }
+    function load(id, base) {
+      try { var v = parseInt(localStorage.getItem("recette-" + id), 10); if (v > 0) return v; } catch (e) {}
+      return base;
+    }
+    function store(id, n) { try { localStorage.setItem("recette-" + id, n); } catch (e) {} }
+
+    var root = document.getElementById("recipes");
+    RECIPES.forEach(function (r) {
+      var card = document.createElement("article");
+      card.className = "recipe";
+      card.innerHTML =
+        "<h2>" + r.name + "</h2>" +
+        '<p class="base">Recette de base : ' + r.base + " " + r.unit + " de " + r.size + ".</p>" +
+        '<div class="qty"><label for="n-' + r.id + '">Nombre de ' + r.unit + "</label>" +
+        '<span class="stepper"><button type="button" data-d="-1" aria-label="Moins">−</button>' +
+        '<input id="n-' + r.id + '" type="number" inputmode="numeric" min="1" step="1">' +
+        '<button type="button" data-d="1" aria-label="Plus">+</button></span>' +
+        '<span class="hint"></span><button type="button" class="reset">Revenir à ' + r.base + "</button></div>" +
+        '<table class="ing"><tbody></tbody></table>';
+      root.appendChild(card);
+
+      var input = card.querySelector("input"), tbody = card.querySelector("tbody"), hint = card.querySelector(".hint");
+      function render() {
+        var n = Math.max(1, parseInt(input.value, 10) || 1), k = n / r.base;
+        var cheese = r.ingredients[0];
+        hint.textContent = "soit " + fmt(cheese.g / r.base) + " de " + cheese.name.toLowerCase() + " par pièce";
+        tbody.innerHTML = r.ingredients.map(function (i) {
+          var g = i.g * k, extra = "";
+          if (i.egg) { var e = g / EGG_G; extra = '<span class="note">≈ ' + (e < 1 ? "1" : String(Math.round(e * 2) / 2).replace(".", ",")) + " œuf" + (e >= 1.5 ? "s" : "") + " moyen" + (e >= 1.5 ? "s" : "") + "</span>"; }
+          return "<tr><td>" + i.name + extra + '</td><td class="g">' + fmt(g) + "</td></tr>";
+        }).join("");
+        store(r.id, n);
+      }
+      input.value = load(r.id, r.base);
+      input.addEventListener("input", render);
+      card.querySelectorAll(".stepper button").forEach(function (b) {
+        b.addEventListener("click", function () { input.value = Math.max(1, (parseInt(input.value, 10) || 0) + +b.dataset.d); render(); });
+      });
+      card.querySelector(".reset").addEventListener("click", function () { input.value = r.base; render(); });
+      render();
+    });
+  </script>
+</body>
+</html>
