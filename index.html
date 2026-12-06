@@ -41,7 +41,7 @@
         <span class="badge">Sélectionné par la Ville de Genève depuis 2014</span>
         <h1>Quality <em>street food</em> asiatique</h1>
         <p class="slogan">Un plat par semaine, tout le goût de l'Asie.</p>
-        <p>Debi &amp; Greg cuisinent au foodtruck : pad thaï sauté minute, satay maison, pad kra pao… du lundi au vendredi, à midi, dans Genève.</p>
+        <p>Debi &amp; Greg cuisinent au foodtruck : pad thaï sauté minute, satay maison, pad kra pao… du mardi au vendredi, à midi, dans Genève.</p>
         <div class="actions">
           <a href="#menu" class="btn">Plat de la semaine</a>
           <a href="#emplacements" class="btn ghost">Où nous trouver</a>
@@ -78,7 +78,7 @@
     <div class="wrap">
       <div class="title">
         <h2>Emplacements 2026</h2>
-        <p>Du lundi au vendredi, de 11h30 à 13h30.</p>
+        <p>Du mardi au vendredi, de 11h30 à 13h30.</p>
       </div>
       <div class="days">
         <div class="day" data-day="1">
@@ -258,26 +258,27 @@
     };
     const priceOf = k => dishes[k].price || DEFAULT_PRICE;
 
-    // Programme : chaque semaine va du lundi (start) au vendredi (end).
+    // Programme : chaque semaine va du lundi (start) au vendredi (end) ; le libellé affiché commence le mardi
+    // (pas de service le lundi).
     // Pour mettre à jour le menu, il suffit de modifier cette liste.
     // Une fermeture s'écrit avec closed à la place de dish, par ex. closed: "Fermeture d'hiver".
     // Rotation habituelle (cycle de 6 semaines, puis on recommence ; seule la 6e semaine change) :
     //   pad thaï → satay → pad thaï → basilic (pad kra pao) → pad thaï → un plat à CHF 23
     //   (curry japonais, japchae, laksa, gà façon bì ou bún ; phở bò à CHF 26 en hiver).
     const weeks = [
-      { start: "2026-10-26", end: "2026-10-30", label: "26–30 oct", dish: "padthai" },
-      { start: "2026-11-02", end: "2026-11-06", label: "2–6 nov",   dish: "krapao" },
-      { start: "2026-11-09", end: "2026-11-13", label: "9–13 nov",  dish: "padthai" },
-      { start: "2026-11-16", end: "2026-11-20", label: "16–20 nov", dish: "japchae" },
-      { start: "2026-11-23", end: "2026-11-27", label: "23–27 nov", dish: "padthai" },
-      { start: "2026-11-30", end: "2026-12-04", label: "30 nov–4 déc", dish: "padthai" },
-      { start: "2026-12-07", end: "2026-12-11", label: "7–11 déc",  dish: "krapao" },
-      { start: "2026-12-14", end: "2026-12-18", label: "14–18 déc", dish: "padthai" },
+      { start: "2026-10-26", end: "2026-10-30", label: "27–30 oct", dish: "padthai" },
+      { start: "2026-11-02", end: "2026-11-06", label: "3–6 nov",   dish: "krapao" },
+      { start: "2026-11-09", end: "2026-11-13", label: "10–13 nov", dish: "padthai" },
+      { start: "2026-11-16", end: "2026-11-20", label: "17–20 nov", dish: "japchae" },
+      { start: "2026-11-23", end: "2026-11-27", label: "24–27 nov", dish: "padthai" },
+      { start: "2026-11-30", end: "2026-12-04", label: "1er–4 déc", dish: "padthai" },
+      { start: "2026-12-07", end: "2026-12-11", label: "8–11 déc",  dish: "krapao" },
+      { start: "2026-12-14", end: "2026-12-18", label: "15–18 déc", dish: "padthai" },
       { start: "2026-12-21", end: "2027-01-08", label: "21 déc–8 janv", closed: "Fermeture d'hiver" },
-      { start: "2027-01-11", end: "2027-01-15", label: "11–15 janv", dish: "padthai" },
-      { start: "2027-01-18", end: "2027-01-22", label: "18–22 janv", dish: "satay" },
-      { start: "2027-01-25", end: "2027-01-29", label: "25–29 janv", dish: "padthai" },
-      { start: "2027-02-01", end: "2027-02-05", label: "1er–5 févr", dish: "curry" }
+      { start: "2027-01-11", end: "2027-01-15", label: "12–15 janv", dish: "padthai" },
+      { start: "2027-01-18", end: "2027-01-22", label: "19–22 janv", dish: "satay" },
+      { start: "2027-01-25", end: "2027-01-29", label: "26–29 janv", dish: "padthai" },
+      { start: "2027-02-01", end: "2027-02-05", label: "2–5 févr", dish: "curry" }
     ];
 
     const today = new Date();

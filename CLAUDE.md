@@ -8,7 +8,8 @@ assemblage des adresses e-mail dans `site.js`. Pas d'étape de compilation.
 
 Le programme et les plats sont dans le `<script>` de `index.html` :
 - `dishes` : une fiche par plat (nom, description, allergènes, prix). Chaque plat n'est décrit qu'une fois.
-- `weeks` : le programme, une entrée par semaine (du lundi au vendredi).
+- `weeks` : le programme, une entrée par semaine (start = lundi, end = vendredi). Pas de service le lundi
+  (Pré-Lévêque arrêté, carte « Libre ») : le libellé affiché commence le mardi (ex. « 8–11 déc »).
   Une fermeture s'écrit avec `closed` à la place de `dish` (ex. fêtes 2026 : 21 déc–8 janv, reprise le 11 janv 2027).
 
 Seuls les plats inscrits dans `weeks` sont affichés ; les semaines passées disparaissent toutes seules.
