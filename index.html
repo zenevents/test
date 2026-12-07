@@ -41,7 +41,8 @@
         <span class="badge">Sélectionné par la Ville de Genève depuis 2014</span>
         <h1>Quality <em>street food</em> asiatique</h1>
         <p class="slogan">Un plat par semaine, tout le goût de l'Asie.</p>
-        <p>Debi &amp; Greg cuisinent au foodtruck : pad thaï sauté minute, satay maison, pad kra pao… du mardi au vendredi, à midi, dans Genève.</p>
+        <p class="period" data-until="2026-12-31">Debi &amp; Greg cuisinent au foodtruck : pad thaï sauté minute, satay maison, pad kra pao… du mardi au vendredi, à midi, dans Genève.</p>
+        <p class="period" data-from="2027-01-01" hidden>Debi &amp; Greg cuisinent au foodtruck : pad thaï sauté minute, satay maison, pad kra pao… du lundi au jeudi, à midi, dans Genève.</p>
         <div class="actions">
           <a href="#menu" class="btn">Plat de la semaine</a>
           <a href="#emplacements" class="btn ghost">Où nous trouver</a>
@@ -76,34 +77,70 @@
 
   <section id="emplacements">
     <div class="wrap">
-      <div class="title">
-        <h2>Emplacements 2026</h2>
-        <p>Du mardi au vendredi, de 11h30 à 13h30.</p>
+      <!-- Organisation 2026 (jusqu'au 31 décembre) -->
+      <div class="period" data-until="2026-12-31">
+        <div class="title">
+          <h2>Emplacements 2026</h2>
+          <p>Du mardi au vendredi, de 11h30 à 13h30.</p>
+        </div>
+        <div class="days">
+          <div class="day" data-day="1">
+            <h3>Lundi</h3>
+            <div class="place">Libre</div>
+          </div>
+          <div class="day" data-day="2">
+            <h3>Mardi</h3><div class="h">11:30 – 13:30</div>
+            <div class="place">Rue Varembé – Av. de France</div>
+            <div class="tpg">TPG 5, 8, 11, 15, 22 · arrêt Nations</div>
+          </div>
+          <div class="day" data-day="3">
+            <h3>Mercredi</h3><div class="h">11:30 – 13:30</div>
+            <div class="place">Place Bel-Air</div>
+            <div class="tpg">TPG 2, 3, 4, 5, 7, 10, 14, 18, 19 · arrêt Bel-Air</div>
+          </div>
+          <div class="day" data-day="4">
+            <h3>Jeudi</h3><div class="h">11:30 – 13:30</div>
+            <div class="place">Parc des Chaumettes (HUG)</div>
+            <div class="tpg">TPG 1, 5, 7, 35, A6 · arrêt Hôpital</div>
+          </div>
+          <div class="day" data-day="5">
+            <h3>Vendredi</h3><div class="h">11:30 – 13:30</div>
+            <div class="place">Rue Kazem Radjavi (JTI)</div>
+            <div class="tpg">TPG 11, 28 · arrêt Rigot</div>
+          </div>
+        </div>
       </div>
-      <div class="days">
-        <div class="day" data-day="1">
-          <h3>Lundi</h3>
-          <div class="place">Libre</div>
+      <!-- Organisation 2027 (à partir du 1er janvier) -->
+      <div class="period" data-from="2027-01-01" hidden>
+        <div class="title">
+          <h2>Emplacements 2027</h2>
+          <p>Du lundi au jeudi, de 11h30 à 13h30. Le vendredi, sur réservation.</p>
         </div>
-        <div class="day" data-day="2">
-          <h3>Mardi</h3><div class="h">11:30 – 13:30</div>
-          <div class="place">Rue Varembé – Av. de France</div>
-          <div class="tpg">TPG 5, 8, 11, 15, 22 · arrêt Nations</div>
-        </div>
-        <div class="day" data-day="3">
-          <h3>Mercredi</h3><div class="h">11:30 – 13:30</div>
-          <div class="place">Place Bel-Air</div>
-          <div class="tpg">TPG 2, 3, 4, 5, 7, 10, 14, 18, 19 · arrêt Bel-Air</div>
-        </div>
-        <div class="day" data-day="4">
-          <h3>Jeudi</h3><div class="h">11:30 – 13:30</div>
-          <div class="place">Parc des Chaumettes (HUG)</div>
-          <div class="tpg">TPG 1, 5, 7, 35, A6 · arrêt Hôpital</div>
-        </div>
-        <div class="day" data-day="5">
-          <h3>Vendredi</h3><div class="h">11:30 – 13:30</div>
-          <div class="place">Rue Kazem Radjavi (JTI)</div>
-          <div class="tpg">TPG 11, 28 · arrêt Rigot</div>
+        <div class="days">
+          <div class="day" data-day="1">
+            <h3>Lundi</h3><div class="h">11:30 – 13:30</div>
+            <div class="place">Lieu à confirmer</div>
+          </div>
+          <div class="day" data-day="2">
+            <h3>Mardi</h3><div class="h">11:30 – 13:30</div>
+            <div class="place">Rue Varembé – Av. de France</div>
+            <div class="tpg">TPG 5, 8, 11, 15, 22 · arrêt Nations</div>
+          </div>
+          <div class="day" data-day="3">
+            <h3>Mercredi</h3><div class="h">11:30 – 13:30</div>
+            <div class="place">Place Bel-Air</div>
+            <div class="tpg">TPG 2, 3, 4, 5, 7, 10, 14, 18, 19 · arrêt Bel-Air</div>
+          </div>
+          <div class="day" data-day="4">
+            <h3>Jeudi</h3><div class="h">11:30 – 13:30</div>
+            <div class="place">Parc des Chaumettes (HUG)</div>
+            <div class="tpg">TPG 1, 5, 7, 35, A6 · arrêt Hôpital</div>
+          </div>
+          <div class="day" data-day="5">
+            <h3>Vendredi</h3>
+            <div class="place">Sur réservation, dès 25 personnes</div>
+            <div class="tpg"><a href="contact/">Nous contacter</a></div>
+          </div>
         </div>
       </div>
     </div>
@@ -258,8 +295,8 @@
     };
     const priceOf = k => dishes[k].price || DEFAULT_PRICE;
 
-    // Programme : chaque semaine va du lundi (start) au vendredi (end) ; le libellé affiché commence le mardi
-    // (pas de service le lundi).
+    // Programme : chaque semaine va du lundi (start) au vendredi (end). Libellé affiché : du mardi au vendredi
+    // en 2026, du lundi au jeudi à partir de 2027 (vendredi sur réservation).
     // Pour mettre à jour le menu, il suffit de modifier cette liste.
     // Une fermeture s'écrit avec closed à la place de dish, par ex. closed: "Fermeture d'hiver".
     // Rotation habituelle (cycle de 6 semaines, puis on recommence ; seule la 6e semaine change) :
@@ -275,10 +312,10 @@
       { start: "2026-12-07", end: "2026-12-11", label: "8–11 déc",  dish: "satay" },
       { start: "2026-12-14", end: "2026-12-18", label: "15–18 déc", dish: "padthai" },
       { start: "2026-12-19", end: "2027-01-10", label: "19 déc–10 janv", closed: "Fermeture d'hiver" },
-      { start: "2027-01-11", end: "2027-01-15", label: "12–15 janv", dish: "padthai" },
-      { start: "2027-01-18", end: "2027-01-22", label: "19–22 janv", dish: "krapao" },
-      { start: "2027-01-25", end: "2027-01-29", label: "26–29 janv", dish: "padthai" },
-      { start: "2027-02-01", end: "2027-02-05", label: "2–5 févr", dish: "curry" }
+      { start: "2027-01-11", end: "2027-01-15", label: "11–14 janv", dish: "padthai" },
+      { start: "2027-01-18", end: "2027-01-22", label: "18–21 janv", dish: "krapao" },
+      { start: "2027-01-25", end: "2027-01-29", label: "25–28 janv", dish: "padthai" },
+      { start: "2027-02-01", end: "2027-02-05", label: "1er–4 févr", dish: "curry" }
     ];
 
     const today = new Date();
@@ -311,8 +348,13 @@
         (d.allergens ? '<p class="allergens">' + esc(d.allergens) + '</p>' : '') + '</article>';
     }).join("");
 
-    // Met en avant l'emplacement du jour.
-    const day = document.querySelector('.day[data-day="' + today.getDay() + '"]');
+    // Blocs datés (organisation 2026 / 2027) : data-until = affiché jusqu'à cette date incluse, data-from = à partir de.
+    document.querySelectorAll(".period").forEach(el => {
+      el.hidden = (el.dataset.until && t > el.dataset.until) || (el.dataset.from && t < el.dataset.from);
+    });
+
+    // Met en avant l'emplacement du jour (dans l'organisation affichée).
+    const day = document.querySelector('.period:not([hidden]) .day[data-day="' + today.getDay() + '"]');
     if (day) day.classList.add("today");
   </script>
 </body>

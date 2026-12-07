@@ -8,8 +8,12 @@ assemblage des adresses e-mail dans `site.js`. Pas d'étape de compilation.
 
 Le programme et les plats sont dans le `<script>` de `index.html` :
 - `dishes` : une fiche par plat (nom, description, allergènes, prix). Chaque plat n'est décrit qu'une fois.
-- `weeks` : le programme, une entrée par semaine (start = lundi, end = vendredi). Pas de service le lundi
-  (Pré-Lévêque arrêté, carte « Libre ») : le libellé affiché commence le mardi (ex. « 8–11 déc »).
+- `weeks` : le programme, une entrée par semaine (start = lundi, end = vendredi).
+  2026 : service du mardi au vendredi (Pré-Lévêque arrêté, lundi « Libre ») → libellés du mardi au vendredi (« 8–11 déc »).
+  À partir de 2027 : service du lundi au jeudi ; le vendredi seulement sur réservation dès 25 personnes
+  → libellés du lundi au jeudi (« 11–14 janv »). Lieu du lundi 2027 : à confirmer par Debi.
+- Les blocs `.period` (`data-until` / `data-from`) basculent automatiquement entre l'organisation 2026 et 2027
+  (texte d'accueil et section Emplacements).
   Une fermeture s'écrit avec `closed` à la place de `dish` (ex. fêtes 2026 : 19 déc–10 janv, reprise le mardi 12 janv 2027).
 
 Seuls les plats inscrits dans `weeks` sont affichés ; les semaines passées disparaissent toutes seules.
