@@ -10,7 +10,7 @@ Le programme et les plats sont dans le `<script>` de `index.html` :
 - `dishes` : une fiche par plat (nom, description, allergènes, prix). Chaque plat n'est décrit qu'une fois.
 - `weeks` : le programme, une entrée par semaine (start = lundi, end = vendredi). Pas de service le lundi
   (Pré-Lévêque arrêté, carte « Libre ») : le libellé affiché commence le mardi (ex. « 8–11 déc »).
-  Une fermeture s'écrit avec `closed` à la place de `dish` (ex. fêtes 2026 : 21 déc–8 janv, reprise le 11 janv 2027).
+  Une fermeture s'écrit avec `closed` à la place de `dish` (ex. fêtes 2026 : 19 déc–11 janv, reprise le mardi 12 janv 2027).
 
 Seuls les plats inscrits dans `weeks` sont affichés ; les semaines passées disparaissent toutes seules.
 Ordre des fiches : le pad thaï d'abord, puis les plats dans l'ordre où ils seront servis selon le programme.
