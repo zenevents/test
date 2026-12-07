@@ -10,7 +10,7 @@ Le programme et les plats sont dans le `<script>` de `index.html` :
 - `dishes` : une fiche par plat (nom, description, allergènes, prix). Chaque plat n'est décrit qu'une fois.
 - `weeks` : le programme, une entrée par semaine (start = lundi, end = vendredi).
   2026 : service du mardi au vendredi (Pré-Lévêque arrêté, lundi « Libre ») → libellés du mardi au vendredi (« 8–11 déc »).
-  À partir de 2027 : service du lundi au jeudi ; le vendredi seulement sur réservation dès 25 personnes
+  À partir de 2027 : service du lundi au jeudi ; le vendredi, le foodtruck se déplace chez le client dès 25 plats réservés
   → libellés du lundi au jeudi (« 11–14 janv »). Lieu du lundi 2027 : à confirmer par Debi.
 - Les blocs `.period` (`data-until` / `data-from`) basculent automatiquement entre l'organisation 2026 et 2027
   (texte d'accueil et section Emplacements).
