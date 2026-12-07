@@ -55,6 +55,33 @@
     </div>
   </section>
 
+  <section id="reservation" style="padding-top:0">
+    <div class="wrap">
+      <div class="booking">
+        <div class="title">
+          <h2>Réserver le foodtruck un vendredi</h2>
+          <p>Le vendredi, le foodtruck vient chez vous dès 25 plats commandés. Remplissez ce formulaire :
+          votre messagerie s'ouvrira avec la demande déjà rédigée, il ne restera qu'à l'envoyer.</p>
+        </div>
+        <form id="booking-form" novalidate>
+          <div class="grid">
+            <label>Nom et prénom *<input name="nom" required autocomplete="name"></label>
+            <label>Entreprise / organisation<input name="entreprise" autocomplete="organization"></label>
+            <label>E-mail *<input name="email" type="email" required autocomplete="email"></label>
+            <label>Téléphone *<input name="tel" type="tel" required autocomplete="tel"></label>
+            <label>Vendredi souhaité *<input name="date" type="date" required></label>
+            <label>Nombre de plats * <small>(25 minimum)</small><input name="plats" type="number" min="25" step="1" value="25" required></label>
+            <label class="full">Adresse de livraison du foodtruck *<input name="lieu" required autocomplete="street-address"></label>
+            <label class="full">Message (plat souhaité, horaire, accès pour le camion…)<textarea name="message" rows="4"></textarea></label>
+          </div>
+          <p class="form-error" id="booking-error" role="alert"></p>
+          <button type="submit" class="btn">Préparer ma demande</button>
+          <p class="form-help" id="booking-help"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <section style="padding-top:0">
     <div class="wrap">
       <div class="cards two">
@@ -88,5 +115,45 @@
   </footer>
 
   <script src="../site.js"></script>
+  <script>
+    // Formulaire de réservation du vendredi : pas de serveur (site statique), on prépare un e-mail.
+    (function () {
+      var form = document.getElementById("booking-form"), err = document.getElementById("booking-error"),
+          help = document.getElementById("booking-help"), addr = "info" + "@" + "debiskitchen" + ".ch";
+      var iso = function (d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+      // Premier vendredi possible : après la fermeture d'hiver, et au moins 3 jours à l'avance.
+      var min = new Date(); min.setDate(min.getDate() + 3);
+      var reopen = new Date("2027-01-15T12:00:00"); if (min < reopen) min = reopen;
+      while (min.getDay() !== 5) min.setDate(min.getDate() + 1);
+      form.date.min = iso(min);
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var f = form.elements, problems = [];
+        ["nom", "email", "tel", "date", "lieu"].forEach(function (k) { if (!f[k].value.trim()) problems.push(f[k].closest("label").firstChild.textContent.replace(" *", "")); });
+        if (f.email.value && !f.email.checkValidity()) problems.push("e-mail valide");
+        var d = f.date.value ? new Date(f.date.value + "T12:00:00") : null;
+        if (d && d.getDay() !== 5) problems.push("la date doit être un vendredi");
+        if (d && f.date.value < f.date.min) problems.push("un vendredi à partir du " + new Date(f.date.min + "T12:00:00").toLocaleDateString("fr-CH"));
+        var n = parseInt(f.plats.value, 10);
+        if (!(n >= 25)) problems.push("25 plats minimum");
+        if (problems.length) { err.textContent = "À compléter : " + problems.join(", ") + "."; return; }
+        err.textContent = "";
+        var dateTxt = d.toLocaleDateString("fr-CH", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+        var body = [
+          "Bonjour Debi,", "", "Je souhaite réserver le foodtruck :", "",
+          "- Date : " + dateTxt,
+          "- Nombre de plats : " + n,
+          "- Adresse : " + f.lieu.value.trim(),
+          "- Nom : " + f.nom.value.trim() + (f.entreprise.value.trim() ? " (" + f.entreprise.value.trim() + ")" : ""),
+          "- E-mail : " + f.email.value.trim(),
+          "- Téléphone : " + f.tel.value.trim(),
+          "", f.message.value.trim(), "", "Merci et à bientôt !"
+        ].join("\n");
+        var subject = "Réservation vendredi " + d.toLocaleDateString("fr-CH") + " – " + n + " plats";
+        window.location.href = "mailto:" + addr + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+        help.innerHTML = "Votre messagerie devrait s'ouvrir. Sinon, écrivez directement à <a href=\"mailto:" + addr + "\">" + addr + "</a> ou appelez le <a href=\"tel:+41766299900\">+41 76 629 99 00</a>.";
+      });
+    })();
+  </script>
 </body>
 </html>
