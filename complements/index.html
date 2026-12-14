@@ -16,7 +16,8 @@
     body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.45; }
     .wrap { max-width: 1400px; margin: 0 auto; padding: 24px 16px 48px; }
     h1 { font-size: 1.6rem; margin: 0 0 4px; }
-    .lead { color: var(--muted); margin: 0 0 20px; }
+    .lead { color: var(--muted); margin: 0 0 8px; }
+    .warn { background: #fff4c2; border: 1px solid #f0d36b; border-radius: 10px; padding: 10px 14px; margin: 0 0 20px; font-size: .92rem; }
     .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
     .row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; }
     label.f { display: flex; flex-direction: column; font-size: .85rem; color: var(--muted); gap: 4px; }
@@ -70,7 +71,9 @@
 <body>
 <div class="wrap">
   <h1>Mes compléments : quoi commander ?</h1>
-  <p class="lead">Les données saisies restent dans ce navigateur (elles ne sont envoyées nulle part). Pour les retrouver sur un autre appareil, exporte le fichier Excel puis importe-le là-bas.</p>
+  <p class="lead">Les données saisies restent dans ce navigateur (elles ne sont envoyées nulle part).</p>
+  <p class="warn no-print">⚠ <strong>Exporte en Excel après chaque mise à jour</strong> et garde le fichier : Safari efface les données
+  d'un site non ouvert depuis 7 jours. Pour tout retrouver, il suffit de réimporter ce fichier.</p>
 
   <div class="panel no-print">
     <div class="row">
