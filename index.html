@@ -302,7 +302,8 @@
     // Programme : chaque semaine va du lundi (start) au vendredi (end). Libellé affiché : du mardi au vendredi
     // en 2026, du lundi au jeudi à partir de 2027 (vendredi sur réservation).
     // Pour mettre à jour le menu, il suffit de modifier cette liste.
-    // Une fermeture s'écrit avec closed à la place de dish, par ex. closed: "Fermeture d'hiver".
+    // Une fermeture s'écrit avec closed à la place de dish, par ex. closed: "Fermeture d'hiver" ;
+    // note (facultatif) ajoute un message sous la fermeture (vœux, remerciements…).
     // Rotation habituelle (cycle de 6 semaines, puis on recommence ; seule la 6e semaine change) :
     //   pad thaï → satay → pad thaï → basilic (pad kra pao) → pad thaï → un plat à CHF 23
     //   (curry japonais, japchae, laksa, gà façon bì ou bún ; phở bò à CHF 26 en hiver).
@@ -315,7 +316,8 @@
       { start: "2026-11-30", end: "2026-12-04", label: "1er–4 déc", dish: "padthai" },
       { start: "2026-12-07", end: "2026-12-11", label: "8–11 déc",  dish: "satay" },
       { start: "2026-12-14", end: "2026-12-18", label: "15–18 déc", dish: "padthai" },
-      { start: "2026-12-19", end: "2027-01-10", label: "19 déc–10 janv", closed: "Fermeture d'hiver" },
+      { start: "2026-12-19", end: "2027-01-10", label: "19 déc–10 janv", closed: "Fermeture d'hiver",
+        note: "Merci à toutes et à tous pour votre fidélité tout au long de cette année ! Nous faisons une petite pause pendant les fêtes. Joyeux Noël et très belle année 2027 ! À très vite, dès le lundi 11 janvier." },
       { start: "2027-01-11", end: "2027-01-15", label: "11–14 janv", dish: "padthai" },
       { start: "2027-01-18", end: "2027-01-22", label: "18–21 janv", dish: "krapao" },
       { start: "2027-01-25", end: "2027-01-29", label: "25–28 janv", dish: "padthai" },
@@ -333,7 +335,8 @@
 
     document.getElementById("programme").innerHTML = shown.map(w =>
       '<li class="' + (w === current ? 'now' : '') + (w.closed ? ' closed' : '') + '"><span class="d">' + esc(w.label) + '</span>' +
-      '<span class="n">' + esc(w.closed || dishes[w.dish].name) + (w === current ? ' <em>' + (w.closed ? 'En ce moment' : 'Cette semaine') + '</em>' : '') + '</span>' +
+      '<span class="n">' + esc(w.closed || dishes[w.dish].name) + (w === current ? ' <em>' + (w.closed ? 'En ce moment' : 'Cette semaine') + '</em>' : '') +
+        (w.note ? '<span class="closure-note">' + esc(w.note) + '</span>' : '') + '</span>' +
       '<span class="p">' + (w.closed ? '' : esc(priceOf(w.dish))) + '</span></li>'
     ).join("") || '<li><span class="n">Le programme suivant arrive bientôt.</span></li>';
 
