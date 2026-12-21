@@ -16,7 +16,8 @@ Le programme et les plats sont dans le `<script>` de `index.html` :
   `contact/#reservation` (pas de serveur : le formulaire prépare un e-mail vers info@debiskitchen.ch ; vendredi uniquement,
   25 plats minimum, au plus tôt le 15 janv 2027 et 3 jours à l'avance).
 - Les blocs `.period` (`data-until` / `data-from`) basculent automatiquement entre l'organisation 2026 et 2027
-  (texte d'accueil et section Emplacements).
+  (texte d'accueil et section Emplacements). Photo d'accueil : photo d'équipe (`images/equipe-hiver-2026.jpg`)
+  jusqu'au 10 janv 2027, puis retour automatique à `images/varembe-coupe.png`.
   Une fermeture s'écrit avec `closed` à la place de `dish` (ex. fêtes 2026 : 19 déc–10 janv, reprise le mardi 12 janv 2027).
 
 Seuls les plats inscrits dans `weeks` sont affichés ; les semaines passées disparaissent toutes seules.
