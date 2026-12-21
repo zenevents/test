@@ -335,9 +335,10 @@
 
     document.getElementById("programme").innerHTML = shown.map(w =>
       '<li class="' + (w === current ? 'now' : '') + (w.closed ? ' closed' : '') + '"><span class="d">' + esc(w.label) + '</span>' +
-      '<span class="n">' + esc(w.closed || dishes[w.dish].name) + (w === current ? ' <em>' + (w.closed ? 'En ce moment' : 'Cette semaine') + '</em>' : '') +
-        (w.note ? '<span class="closure-note">' + esc(w.note) + '</span>' : '') + '</span>' +
-      '<span class="p">' + (w.closed ? '' : esc(priceOf(w.dish))) + '</span></li>'
+      '<span class="n">' + esc(w.closed || dishes[w.dish].name) + (w === current ? ' <em>' + (w.closed ? 'En ce moment' : 'Cette semaine') + '</em>' : '') + '</span>' +
+      '<span class="p">' + (w.closed ? '' : esc(priceOf(w.dish))) + '</span>' +
+      // Le message passe sous la ligne et prend toute la largeur du bloc.
+      (w.note ? '<span class="closure-note">' + esc(w.note) + '</span>' : '') + '</li>'
     ).join("") || '<li><span class="n">Le programme suivant arrive bientôt.</span></li>';
 
     // Une fiche par plat : le pad thaï d'abord, puis les plats dans l'ordre où ils seront servis.

@@ -281,6 +281,7 @@ footer a { color: var(--muted); }
   .booking { padding: 24px 18px; }
   .booking .grid { grid-template-columns: 1fr; }
 }
-.upcoming .closure-note { display: block; margin-top: 6px; font-style: normal; font-weight: 500; font-size: .9rem; line-height: 1.5; color: var(--ink); }
+.upcoming li.closed { flex-wrap: wrap; }
+.upcoming .closure-note { flex: 1 0 100%; display: block; margin-top: 8px; font-style: normal; font-weight: 500; font-size: .9rem; line-height: 1.5; color: var(--ink); }
 .upcoming li.closed.now .closure-note { color: #e3f1df; }
 .upcoming li.closed:not(.now) { background: var(--green-soft); border-radius: 12px; padding: 14px 12px; border-bottom-color: transparent; }
