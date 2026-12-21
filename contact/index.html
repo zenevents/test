@@ -59,8 +59,8 @@
     <div class="wrap">
       <div class="booking">
         <div class="title">
-          <h2>Réserver le foodtruck un vendredi</h2>
-          <p>Le vendredi, le foodtruck vient chez vous dès 25 plats commandés. Remplissez ce formulaire :
+          <h2>Le vendredi, vos plats viennent chez vous</h2>
+          <p>Dès 25 plats commandés, vos plats viennent chez vous : avec le foodtruck, ou livrés si nous sommes ailleurs. Remplissez ce formulaire :
           votre messagerie s'ouvrira avec la demande déjà rédigée, il ne restera qu'à l'envoyer.</p>
         </div>
         <form id="booking-form" novalidate>
@@ -71,8 +71,8 @@
             <label>Téléphone *<input name="tel" type="tel" required autocomplete="tel"></label>
             <label>Vendredi souhaité *<input name="date" type="date" required></label>
             <label>Nombre de plats * <small>(25 minimum)</small><input name="plats" type="number" min="25" step="1" value="25" required></label>
-            <label class="full">Adresse de livraison du foodtruck *<input name="lieu" required autocomplete="street-address"></label>
-            <label class="full">Message (plat souhaité, horaire, accès pour le camion…)<textarea name="message" rows="4"></textarea></label>
+            <label class="full">Adresse de livraison *<input name="lieu" required autocomplete="street-address"></label>
+            <label class="full">Message (plat souhaité, horaire, accès…)<textarea name="message" rows="4"></textarea></label>
           </div>
           <p class="form-error" id="booking-error" role="alert"></p>
           <button type="submit" class="btn">Préparer ma demande</button>
@@ -140,7 +140,7 @@
         err.textContent = "";
         var dateTxt = d.toLocaleDateString("fr-CH", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
         var body = [
-          "Bonjour Debi,", "", "Je souhaite réserver le foodtruck :", "",
+          "Bonjour Debi,", "", "Je souhaite commander des plats pour un vendredi :", "",
           "- Date : " + dateTxt,
           "- Nombre de plats : " + n,
           "- Adresse : " + f.lieu.value.trim(),

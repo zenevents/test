@@ -10,7 +10,8 @@ Le programme et les plats sont dans le `<script>` de `index.html` :
 - `dishes` : une fiche par plat (nom, description, allergènes, prix). Chaque plat n'est décrit qu'une fois.
 - `weeks` : le programme, une entrée par semaine (start = lundi, end = vendredi).
   2026 : service du mardi au vendredi (Pré-Lévêque arrêté, lundi « Libre ») → libellés du mardi au vendredi (« 8–11 déc »).
-  À partir de 2027 : service du lundi au jeudi ; le vendredi, le foodtruck se déplace chez le client dès 25 plats réservés
+  À partir de 2027 : service du lundi au jeudi ; le vendredi, « vos plats viennent chez vous » dès 25 plats réservés
+  (avec le foodtruck, ou livrés si Debi est ailleurs)
   → libellés du lundi au jeudi (« 11–14 janv »). Emplacements 2027 : lundi Varembé / Av. de France, mardi Bel-Air,
   mercredi Parc des Chaumettes, jeudi P+R Sécheron (arrêt TPG à confirmer), vendredi sur réservation via le formulaire
   `contact/#reservation` (pas de serveur : le formulaire prépare un e-mail vers info@debiskitchen.ch ; vendredi uniquement,
